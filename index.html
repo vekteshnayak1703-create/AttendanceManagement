@@ -1,0 +1,940 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+:root{
+  --or:#E8600A;--orl:#FFF3EC;--orm:#FF7A1A;
+  --nv:#111827;--gr:#6b7280;--grl:#f9fafb;--grm:#e5e7eb;
+  --gn:#15803d;--rd:#dc2626;--am:#b45309;--bl:#1d4ed8;--pu:#6d28d9;
+  --wh:#ffffff;--bd:#e5e7eb
+}
+body{background:#f3f4f6;min-height:600px}
+button{cursor:pointer;border:none;border-radius:6px;font-size:13px;font-weight:600;transition:all 0.15s;display:inline-flex;align-items:center;gap:5px}
+input,select,textarea{border:1px solid var(--bd);border-radius:6px;padding:7px 10px;font-size:13px;width:100%;background:white;color:var(--nv);outline:none;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--or);box-shadow:0 0 0 2px #e8600a1a}
+label{font-size:11px;font-weight:700;color:var(--gr);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+.card{background:white;border-radius:10px;border:1px solid var(--bd)}
+.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:11px;font-weight:700}
+.bP{background:#dcfce7;color:#15803d}.bL{background:#fef9c3;color:#92400e}
+.bH{background:#dbeafe;color:#1e40af}.bLH{background:#ede9fe;color:#5b21b6}
+.bA{background:#fee2e2;color:#991b1b}.bPH{background:#fce7f3;color:#9d174d}
+.bJ{background:#e0f2fe;color:#075985}.bWO{background:#f3f4f6;color:#374151}
+.btn-or{background:var(--or);color:white;padding:7px 14px}
+.btn-or:hover{background:#c54d08}
+.btn-wh{background:white;color:var(--nv);padding:7px 14px;border:1px solid var(--bd)}
+.btn-wh:hover{background:var(--grl)}
+.btn-sm{padding:4px 10px;font-size:12px}
+.btn-rd{background:#fee2e2;color:#991b1b;padding:5px 10px}
+.btn-gr{background:#dcfce7;color:#15803d;padding:5px 10px}
+.sidebar{width:230px;min-width:230px;background:white;border-right:1px solid var(--bd);min-height:100vh;display:flex;flex-direction:column}
+.layout{display:flex;min-height:100vh}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{background:white;border-bottom:1px solid var(--bd);padding:0 28px;height:54px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.content{padding:28px;flex:1}
+.logo-wrap{padding:20px 20px 14px}
+.logo-txt{font-size:24px;font-weight:900;color:var(--or);letter-spacing:-1px}
+.logo-sub{font-size:10px;color:var(--gr);margin-top:1px}
+.nav-grp{padding:6px 12px 3px;font-size:10px;font-weight:700;color:#9ca3af;letter-spacing:.7px;text-transform:uppercase}
+.nav-it{display:flex;align-items:center;gap:10px;padding:9px 14px;margin:1px 8px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--nv);font-weight:500;transition:all .1s}
+.nav-it:hover{background:var(--orl);color:var(--or)}
+.nav-it.on{background:var(--orl);color:var(--or);font-weight:700}
+.nav-it i{font-size:16px}
+.nav-bot{margin-top:auto;padding:12px 8px;border-top:1px solid #f3f4f6}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:9px 14px;background:#f9fafb;color:var(--gr);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--bd)}
+td{padding:10px 14px;border-bottom:1px solid #f5f5f5;vertical-align:middle;color:var(--nv)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafafa}
+.sc{background:white;border-radius:9px;border:1px solid var(--bd);padding:16px 18px}
+.sn{font-size:26px;font-weight:800;color:var(--nv)}
+.sl{font-size:11px;color:var(--gr);margin-top:2px}
+.modal-wrap{min-height:500px;background:rgba(0,0,0,.4);display:flex;align-items:flex-start;justify-content:center;padding:40px 20px;border-radius:10px}
+.modal{background:white;border-radius:12px;padding:26px;width:100%;max-width:600px;border:1px solid var(--bd)}
+.modal-lg{max-width:780px}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.mt{font-size:16px;font-weight:800;color:var(--nv)}
+.cal-wrap{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-hd{text-align:center;font-size:10px;font-weight:700;color:#9ca3af;padding:4px 0}
+.day{min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid transparent;position:relative;gap:2px;transition:border-color .1s}
+.day:hover{border-color:var(--or)!important}
+.day.today{border-color:var(--or)!important;border-width:2px!important}
+.day.sun{background:#f9fafb;color:#9ca3af}
+.day.mP{background:#dcfce7;color:#15803d}
+.day.mA{background:#fee2e2;color:#991b1b}
+.day.mL{background:#fef9c3;color:#92400e}
+.day.mH{background:#dbeafe;color:#1e40af}
+.day.mLH{background:#ede9fe;color:#5b21b6}
+.day.mPH{background:#fce7f3;color:#9d174d}
+.day.mJ{background:#e0f2fe;color:#075985}
+.day.mWO{background:#f3f4f6;color:#374151}
+.dl{font-size:9px;font-weight:700;opacity:.8}
+.emp-av{border-radius:50%;background:var(--orl);color:var(--or);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.team-chip{padding:2px 8px;border-radius:4px;background:#e0f2fe;color:#075985;font-size:11px;font-weight:700}
+.ps-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f5f5f5;font-size:13px}
+.tab-bar{display:flex;gap:0;border-bottom:2px solid var(--bd);margin-bottom:20px}
+.tab{padding:9px 18px;font-size:13px;font-weight:600;color:var(--gr);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px}
+.tab.on{color:var(--or);border-bottom-color:var(--or)}
+.login-bg{min-height:600px;display:flex;align-items:center;justify-content:center;background:#f3f4f6}
+.login-box{background:white;border-radius:14px;padding:38px 34px;width:400px;border:1px solid var(--bd)}
+.alert{padding:10px 14px;border-radius:7px;font-size:13px;margin-bottom:12px;font-weight:500}
+.ae{background:#fee2e2;color:#991b1b}
+.as{background:#dcfce7;color:#166534}
+.divider{border:none;border-top:1px solid var(--bd);margin:14px 0}
+.mark-pill{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--bd);background:white;color:var(--nv)}
+.mark-pill:hover{border-color:var(--or);background:var(--orl);color:var(--or)}
+.mark-pill.active-mark{border-color:var(--nv);background:var(--nv);color:white}
+.toast-box{background:var(--nv);color:white;padding:11px 18px;border-radius:8px;font-size:13px;font-weight:500;margin-top:10px;border:1px solid #374151}
+.emp-row-sel{background:var(--orl)!important}
+.section-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.section-ttl{font-size:16px;font-weight:800;color:var(--nv)}
+.info-row{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f5f5f5}
+.info-lbl{font-size:11px;color:var(--gr);width:130px;flex-shrink:0;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.info-val{font-size:13px;font-weight:600;color:var(--nv)}
+</style>
+
+<div id="app"></div>
+
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+<script>
+const {useState,useEffect,useMemo,useCallback}=React;
+const e=React.createElement;
+
+const ST_OPTS=['P','L','H','LH','A','PH','J','WO'];
+const ST_LBL={P:'Present',L:'Late Login',H:'Half Day',LH:'Late+Half Day',A:'Absent',PH:'Public Holiday',J:'Jelly Leave',WO:'Week Off'};
+const ST_CLS={P:'mP',L:'mL',H:'mH',LH:'mLH',A:'mA',PH:'mPH',J:'mJ',WO:'mWO'};
+const BDG={P:'bP',L:'bL',H:'bH',LH:'bLH',A:'bA',PH:'bPH',J:'bJ',WO:'bWO'};
+
+function today(){const n=new Date();return{y:n.getFullYear(),m:n.getMonth(),d:n.getDate()};}
+function dim(y,m){return new Date(y,m+1,0).getDate();}
+function fd(y,m){return new Date(y,m,1).getDay();}
+function isSun(y,m,d){return new Date(y,m,d).getDay()===0;}
+function dk(y,m,d){return`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;}
+function monLbl(y,m){return new Date(y,m,1).toLocaleString('default',{month:'long',year:'numeric'});}
+function initials(n){return(n||'').split(' ').map(x=>x[0]||'').join('').slice(0,2).toUpperCase();}
+function genId(prefix,list){
+  const nums=list.map(x=>parseInt((x.id||'').replace(prefix,''))||0);
+  const n=(nums.length?Math.max(...nums):0)+1;
+  return prefix+String(n).padStart(3,'0');
+}
+
+function calcPS(emp,att,y,m){
+  const days=dim(y,m);
+  let pr=0,lt=0,hf=0,ab=0,ph=0,jl=0,wo=0;
+  for(let d=1;d<=days;d++){
+    const k=dk(y,m,d);
+    const s=att[k]||(isSun(y,m,d)?'WO':null);
+    if(!s)continue;
+    if(s==='P')pr++;
+    else if(s==='L'){pr++;lt++;}
+    else if(s==='H')hf+=0.5;
+    else if(s==='LH'){hf+=0.5;lt++;}
+    else if(s==='A')ab++;
+    else if(s==='PH'){ph++;pr++;}
+    else if(s==='J'){jl++;pr++;}
+    else if(s==='WO')wo++;
+  }
+  const gross=Number(emp.gross)||0;
+  const ppd=gross/30;
+  const worked=pr+hf;
+  const earned=Math.round(ppd*worked);
+  let lded=0;
+  if(lt<=3)lded=lt*150;
+  else lded=3*150+(lt-3)*200;
+  const pfEmp=emp.pf?900:0;
+  const pfEr=emp.pf?900:0;
+  const pt=emp.pf?200:0;
+  const totDed=lded+pfEmp+pt;
+  const net=Math.max(0,earned-totDed);
+  return{gross,ppd:Math.round(ppd),pr,lt,hf,ab,ph,jl,wo,earned,lded,pfEmp,pfEr,pt,totDed,net,days,worked:worked.toFixed(1)};
+}
+
+const INIT_EMP=[
+  {id:'EMP001',name:'Arjun Verma',team:'Engineering',mgr:'Rahul Sharma',designation:'Software Engineer',gross:45000,pf:true,password:'arjun123',joining:'2022-03-15',email:'arjun@credvent.in'},
+  {id:'EMP002',name:'Sneha Pillai',team:'Engineering',mgr:'Rahul Sharma',designation:'Senior Developer',gross:65000,pf:true,password:'sneha123',joining:'2021-07-01',email:'sneha@credvent.in'},
+  {id:'EMP003',name:'Rohan Das',team:'Sales',mgr:'Priya Menon',designation:'Sales Executive',gross:32000,pf:false,password:'rohan123',joining:'2023-01-10',email:'rohan@credvent.in'},
+  {id:'EMP004',name:'Meera Nair',team:'Sales',mgr:'Priya Menon',designation:'Sales Manager',gross:52000,pf:true,password:'meera123',joining:'2020-09-20',email:'meera@credvent.in'},
+  {id:'EMP005',name:'Vivek Rao',team:'Operations',mgr:'Kiran Bhat',designation:'Operations Analyst',gross:38000,pf:false,password:'vivek123',joining:'2022-11-05',email:'vivek@credvent.in'},
+];
+
+function App(){
+  const [sess,setSess]=useState(null);
+  const [emps,setEmps]=useState(INIT_EMP);
+  const [att,setAtt]=useState({});
+  const [toast,setToast]=useState('');
+
+  const showToast=msg=>{setToast(msg);setTimeout(()=>setToast(''),2800);};
+  const setEmpAtt=(empId,date,status)=>setAtt(p=>({...p,[empId]:{...(p[empId]||{}),[date]:status}}));
+
+  if(!sess) return e(Login,{emps,onLogin:(role,id)=>setSess({role,id})});
+  if(sess.role==='admin') return e(AdminShell,{emps,setEmps,att,setEmpAtt,onLogout:()=>setSess(null),showToast,toast});
+  const emp=emps.find(x=>x.id===sess.id);
+  return e(EmpShell,{emp,att:att[emp.id]||{},onLogout:()=>setSess(null),showToast,toast});
+}
+
+function Login({emps,onLogin}){
+  const [role,setRole]=useState('employee');
+  const [uid,setUid]=useState('');
+  const [pw,setPw]=useState('');
+  const [err,setErr]=useState('');
+  const go=()=>{
+    setErr('');
+    if(role==='admin'){
+      if(uid==='ADMIN'&&pw==='credvent@admin')onLogin('admin',null);
+      else setErr('Invalid admin credentials.');
+      return;
+    }
+    const emp=emps.find(x=>x.id===uid.trim().toUpperCase());
+    if(!emp){setErr('Employee ID not found.');return;}
+    if(emp.password!==pw){setErr('Incorrect password.');return;}
+    onLogin('employee',emp.id);
+  };
+  return e('div',{className:'login-bg'},
+    e('div',{className:'login-box'},
+      e('div',{style:{textAlign:'center',marginBottom:28}},
+        e('div',{style:{fontSize:34,fontWeight:900,color:'#E8600A',letterSpacing:'-1.5px'}},'CREDVENT'),
+        e('div',{style:{fontSize:12,color:'#6b7280',marginTop:3}},'HR & Payroll Management Portal')
+      ),
+      e('div',{style:{display:'flex',gap:8,marginBottom:22}},
+        ['employee','admin'].map(r=>e('button',{key:r,onClick:()=>{setRole(r);setErr('');},
+          style:{flex:1,padding:'9px',borderRadius:8,border:`2px solid ${role===r?'#E8600A':'#e5e7eb'}`,
+            background:role===r?'#FFF3EC':'white',color:role===r?'#E8600A':'#6b7280',fontWeight:700,cursor:'pointer',fontSize:13}},
+          r==='admin'?'Admin Login':'Employee Login'
+        ))
+      ),
+      err&&e('div',{className:'alert ae'},err),
+      e('div',{style:{marginBottom:12}},e('label',null,role==='admin'?'Admin ID':'Employee ID'),
+        e('input',{value:uid,onChange:x=>setUid(x.target.value),placeholder:role==='admin'?'ADMIN':'e.g. EMP001',onKeyDown:x=>x.key==='Enter'&&go()})
+      ),
+      e('div',{style:{marginBottom:22}},e('label',null,'Password'),
+        e('input',{type:'password',value:pw,onChange:x=>setPw(x.target.value),placeholder:'Enter password',onKeyDown:x=>x.key==='Enter'&&go()})
+      ),
+      e('button',{className:'btn-or',style:{width:'100%',padding:'10px',fontSize:14,borderRadius:8,justifyContent:'center'},onClick:go},'Sign In'),
+      e('div',{style:{marginTop:14,fontSize:11,color:'#9ca3af',textAlign:'center'}},'Admin: ID = ADMIN · Password = credvent@admin')
+    )
+  );
+}
+
+function NavItem({icon,label,active,onClick}){
+  return e('div',{className:`nav-it${active?' on':''}`,onClick},e('i',{className:`ti ${icon}`}),label);
+}
+
+function AdminShell({emps,setEmps,att,setEmpAtt,onLogout,showToast,toast}){
+  const [pg,setPg]=useState('dashboard');
+  const nav=[
+    {id:'dashboard',label:'Dashboard',icon:'ti-layout-dashboard'},
+    {id:'attendance',label:'Attendance',icon:'ti-calendar-event'},
+    {id:'payslip',label:'Payslips',icon:'ti-receipt'},
+    {id:'employees',label:'Employees',icon:'ti-users'},
+    {id:'teams',label:'Teams',icon:'ti-sitemap'},
+  ];
+  const attMap=useMemo(()=>{const m={};emps.forEach(x=>{m[x.id]=att[x.id]||{};});return m;},[att,emps]);
+  const pgTitles={dashboard:'Dashboard',attendance:'Attendance Management',payslip:'Payslip Management',employees:'Employee Management',teams:'Team Management'};
+
+  return e('div',{className:'layout'},
+    e('div',{className:'sidebar'},
+      e('div',{className:'logo-wrap'},
+        e('div',{className:'logo-txt'},'CREDVENT'),
+        e('div',{className:'logo-sub'},'Admin Portal')
+      ),
+      e('hr',{style:{border:'none',borderTop:'1px solid #f3f4f6',margin:'0 12px 8px'}}),
+      e('div',{className:'nav-grp'},'Main Menu'),
+      nav.map(n=>e(NavItem,{key:n.id,icon:n.icon,label:n.label,active:pg===n.id,onClick:()=>setPg(n.id)})),
+      e('div',{className:'nav-bot'},
+        e('div',{className:'nav-it',onClick:onLogout,style:{color:'#dc2626'}},e('i',{className:'ti ti-logout'}),'Sign Out')
+      )
+    ),
+    e('div',{className:'main'},
+      e('div',{className:'topbar'},
+        e('div',{style:{fontWeight:800,fontSize:15,color:'#111827'}},pgTitles[pg]),
+        e('div',{style:{display:'flex',alignItems:'center',gap:14}},
+          e('div',{style:{fontSize:12,color:'#6b7280',fontWeight:500}},'Signed in as Administrator'),
+          e('div',{className:'emp-av',style:{width:34,height:34,fontSize:13}},'AD')
+        )
+      ),
+      e('div',{className:'content'},
+        pg==='dashboard'&&e(AdminDash,{emps,att:attMap}),
+        pg==='attendance'&&e(AdminAtt,{emps,att:attMap,setEmpAtt,showToast}),
+        pg==='payslip'&&e(AdminPayslip,{emps,att:attMap,showToast}),
+        pg==='employees'&&e(AdminEmps,{emps,setEmps,showToast}),
+        pg==='teams'&&e(AdminTeams,{emps,setEmps,showToast}),
+        toast&&e('div',{className:'toast-box'},e('i',{className:'ti ti-check',style:{marginRight:6}}),toast)
+      )
+    )
+  );
+}
+
+function AdminDash({emps,att}){
+  const t=today();
+  const tdk=dk(t.y,t.m,t.d);
+  let pr=0,ab=0,lt=0,hf=0;
+  emps.forEach(x=>{
+    const s=(att[x.id]||{})[tdk];
+    if(s==='P'||s==='PH'||s==='J')pr++;
+    else if(s==='L'){pr++;lt++;}
+    else if(s==='H'||s==='LH')hf++;
+    else if(s==='A')ab++;
+  });
+  const teams=[...new Set(emps.map(x=>x.team).filter(Boolean))];
+  return e('div',null,
+    e('div',{className:'g4',style:{marginBottom:24}},
+      [{lbl:'Total Employees',val:emps.length,cl:'#E8600A',ic:'ti-users'},
+       {lbl:'Present Today',val:pr,cl:'#15803d',ic:'ti-user-check'},
+       {lbl:'Absent Today',val:ab,cl:'#dc2626',ic:'ti-user-x'},
+       {lbl:'Late Today',val:lt,cl:'#b45309',ic:'ti-clock'},
+      ].map(s=>e('div',{key:s.lbl,className:'sc',style:{borderLeft:`4px solid ${s.cl}`,display:'flex',gap:14,alignItems:'center'}},
+        e('div',{style:{width:42,height:42,borderRadius:9,background:s.cl+'18',display:'flex',alignItems:'center',justifyContent:'center',color:s.cl,flexShrink:0}},
+          e('i',{className:`ti ${s.ic}`,style:{fontSize:20}})
+        ),
+        e('div',null,e('div',{className:'sn',style:{color:s.cl}},s.val),e('div',{className:'sl'},s.lbl))
+      ))
+    ),
+    e('div',{className:'g2'},
+      e('div',{className:'card',style:{padding:20}},
+        e('div',{className:'section-bar'},e('div',{className:'section-ttl'},'Teams Overview')),
+        teams.length===0?e('div',{style:{color:'#9ca3af',fontSize:13,padding:'20px 0',textAlign:'center'}},'No teams created yet'):
+        teams.map(tn=>{
+          const members=emps.filter(x=>x.team===tn);
+          const mgr=members[0]?.mgr||'—';
+          return e('div',{key:tn,style:{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'11px 0',borderBottom:'1px solid #f5f5f5'}},
+            e('div',null,
+              e('div',{style:{fontWeight:700,fontSize:14}},tn),
+              e('div',{style:{fontSize:11,color:'#6b7280',marginTop:2}},`Manager: ${mgr}`)
+            ),
+            e('span',{className:'badge bP'},`${members.length} members`)
+          );
+        })
+      ),
+      e('div',{className:'card',style:{padding:20}},
+        e('div',{className:'section-bar'},e('div',{className:'section-ttl'},'Employee Roster')),
+        e('div',{style:{overflowY:'auto',maxHeight:320}},
+          emps.slice().reverse().map(x=>e('div',{key:x.id,style:{display:'flex',alignItems:'center',gap:10,padding:'8px 0',borderBottom:'1px solid #f5f5f5'}},
+            e('div',{className:'emp-av',style:{width:34,height:34,fontSize:12}},initials(x.name)),
+            e('div',{style:{flex:1,minWidth:0}},
+              e('div',{style:{fontWeight:700,fontSize:13}},x.name),
+              e('div',{style:{fontSize:11,color:'#6b7280'}},`${x.id} · ${x.designation}`)
+            ),
+            e('span',{className:'team-chip'},x.team||'—')
+          ))
+        )
+      )
+    )
+  );
+}
+
+function MonthNav({y,m,setY,setM}){
+  const prev=()=>{if(m===0){setY(y-1);setM(11);}else setM(m-1);};
+  const next=()=>{if(m===11){setY(y+1);setM(0);}else setM(m+1);};
+  return e('div',{style:{display:'flex',alignItems:'center',gap:6}},
+    e('button',{className:'btn-wh btn-sm',onClick:prev},e('i',{className:'ti ti-chevron-left'})),
+    e('div',{style:{padding:'5px 18px',fontWeight:700,fontSize:13,minWidth:150,textAlign:'center',background:'white',border:'1px solid var(--bd)',borderRadius:6}},monLbl(y,m)),
+    e('button',{className:'btn-wh btn-sm',onClick:next},e('i',{className:'ti ti-chevron-right'}))
+  );
+}
+
+function AdminAtt({emps,att,setEmpAtt,showToast}){
+  const t=today();
+  const [y,setY]=useState(t.y);
+  const [m,setM]=useState(t.m);
+  const [selEmp,setSelEmp]=useState(null);
+  const [selDay,setSelDay]=useState(null);
+  const [teamFilter,setTeamFilter]=useState('ALL');
+  const [bulkMode,setBulkMode]=useState(false);
+  const [bulkSt,setBulkSt]=useState('P');
+
+  const teams=['ALL',...[...new Set(emps.map(x=>x.team).filter(Boolean))]];
+  const filtEmps=teamFilter==='ALL'?emps:emps.filter(x=>x.team===teamFilter);
+  const days=dim(y,m);
+  const blanks=[];for(let i=0;i<fd(y,m);i++)blanks.push(null);
+  const allDays=[...blanks,...Array.from({length:days},(_,i)=>i+1)];
+
+  const getSt=(empId,d)=>{
+    const stored=(att[empId]||{})[dk(y,m,d)];
+    if(stored)return stored;
+    if(isSun(y,m,d))return'WO';
+    return null;
+  };
+
+  const markDay=(st)=>{
+    if(!selEmp||!selDay)return;
+    setEmpAtt(selEmp.id,dk(y,m,selDay),st);
+    showToast(`${selEmp.name} marked as ${ST_LBL[st]} on ${dk(y,m,selDay)}`);
+    setSelDay(null);
+  };
+
+  const bulkMark=(d,st)=>{
+    filtEmps.forEach(x=>setEmpAtt(x.id,dk(y,m,d),st));
+    showToast(`${filtEmps.length} employees marked ${ST_LBL[st]} on ${dk(y,m,d)}`);
+  };
+
+  return e('div',null,
+    e('div',{style:{display:'flex',gap:10,alignItems:'center',flexWrap:'wrap',marginBottom:20}},
+      e(MonthNav,{y,m,setY,setM}),
+      e('div',{style:{display:'flex',gap:6,alignItems:'center'}},
+        e('label',{style:{marginBottom:0,whiteSpace:'nowrap'}},'Filter Team:'),
+        e('div',{style:{display:'flex',gap:5,flexWrap:'wrap'}},
+          teams.map(tn=>e('button',{key:tn,
+            style:{padding:'5px 12px',borderRadius:20,border:`1.5px solid ${teamFilter===tn?'#E8600A':'#e5e7eb'}`,
+              background:teamFilter===tn?'#FFF3EC':'white',color:teamFilter===tn?'#E8600A':'#374151',fontWeight:600,fontSize:12,cursor:'pointer'},
+            onClick:()=>{setTeamFilter(tn);setSelEmp(null);}},tn)
+          )
+        )
+      ),
+      e('button',{className:bulkMode?'btn-or btn-sm':'btn-wh btn-sm',style:{marginLeft:'auto'},
+        onClick:()=>{setBulkMode(b=>!b);setSelEmp(null);}},
+        e('i',{className:`ti ${bulkMode?'ti-x':'ti-users'}`}),bulkMode?'Exit Bulk':'Bulk Mark Team'
+      )
+    ),
+    e('div',{className:'g2',style:{gap:18}},
+      e('div',null,
+        !bulkMode&&e('div',{className:'card',style:{padding:18,marginBottom:14}},
+          e('div',{style:{marginBottom:10}},
+            e('label',null,'Select Employee to Mark'),
+            e('div',{style:{overflowY:'auto',maxHeight:200,border:'1px solid var(--bd)',borderRadius:7}},
+              filtEmps.map(x=>e('div',{key:x.id,
+                style:{display:'flex',alignItems:'center',gap:10,padding:'9px 12px',cursor:'pointer',
+                  borderBottom:'1px solid #f5f5f5',background:selEmp?.id===x.id?'#FFF3EC':'white'},
+                onClick:()=>{setSelEmp(x);setSelDay(null);}},
+                e('div',{className:'emp-av',style:{width:28,height:28,fontSize:11}},initials(x.name)),
+                e('div',null,e('div',{style:{fontWeight:700,fontSize:12}},x.name),e('div',{style:{fontSize:11,color:'#6b7280'}},x.id))
+              ))
+            )
+          ),
+          selDay&&e('div',{style:{marginTop:12,padding:12,background:'#f9fafb',borderRadius:8}},
+            e('div',{style:{fontSize:12,fontWeight:700,marginBottom:8,color:'#374151'}},
+              `Mark ${new Date(y,m,selDay).toDateString()}:`
+            ),
+            e('div',{style:{display:'flex',gap:5,flexWrap:'wrap'}},
+              ST_OPTS.map(s=>e('button',{key:s,className:'mark-pill',
+                style:{background:getSt(selEmp?.id,selDay)===s?'#111827':'white',color:getSt(selEmp?.id,selDay)===s?'white':'#374151'},
+                onClick:()=>markDay(s)},`${s} – ${ST_LBL[s]}`)),
+              e('button',{className:'btn-rd btn-sm',onClick:()=>setSelDay(null)},'Cancel')
+            )
+          )
+        ),
+        bulkMode&&e('div',{className:'card',style:{padding:18,marginBottom:14}},
+          e('div',{style:{marginBottom:10}},e('label',null,'Status to Bulk Apply')),
+          e('div',{style:{display:'flex',gap:5,flexWrap:'wrap'}},
+            ST_OPTS.map(s=>e('button',{key:s,className:'mark-pill',
+              style:{background:bulkSt===s?'#111827':'white',color:bulkSt===s?'white':'#374151'},
+              onClick:()=>setBulkSt(s)},`${s}`))
+          ),
+          e('div',{style:{fontSize:12,color:'#6b7280',marginTop:10}},
+            `Click any date on the calendar to apply "${ST_LBL[bulkSt]}" to all ${filtEmps.length} employees (${teamFilter==='ALL'?'All Teams':teamFilter}).`
+          )
+        ),
+        e('div',{className:'card',style:{padding:18}},
+          e('div',{style:{fontWeight:700,fontSize:13,marginBottom:10,color:'#374151'}},
+            bulkMode?`Bulk Calendar – ${monLbl(y,m)}`:`Calendar – ${selEmp?selEmp.name:'Select an employee'}`
+          ),
+          e('div',{className:'cal-wrap',style:{marginBottom:6}},
+            ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>e('div',{key:d,className:'cal-hd'},d))
+          ),
+          e('div',{className:'cal-wrap'},
+            allDays.map((d,i)=>{
+              if(!d)return e('div',{key:`b${i}`});
+              const st=selEmp?getSt(selEmp.id,d):null;
+              const isT=y===today().y&&m===today().m&&d===today().d;
+              const cls=`day${st?` ${ST_CLS[st]}`:''}${!st&&isSun(y,m,d)?' sun':''}${isT?' today':''}`;
+              return e('div',{key:d,className:cls,
+                onClick:()=>{
+                  if(bulkMode){bulkMark(d,bulkSt);}
+                  else if(selEmp){setSelDay(d);}
+                },
+                title:selEmp&&st?ST_LBL[st]:''
+              },
+                e('div',{style:{fontSize:13,fontWeight:700}},d),
+                st&&e('div',{className:'dl'},st)
+              );
+            })
+          ),
+          e('div',{style:{display:'flex',gap:6,flexWrap:'wrap',marginTop:12}},
+            ST_OPTS.map(s=>e('div',{key:s,style:{display:'flex',alignItems:'center',gap:4,fontSize:11}},
+              e('span',{className:`badge ${BDG[s]}`},s),
+              e('span',{style:{color:'#6b7280'}},ST_LBL[s])
+            ))
+          )
+        )
+      ),
+      e('div',null,
+        e('div',{className:'card',style:{padding:18}},
+          e('div',{style:{fontWeight:700,fontSize:13,marginBottom:12,color:'#374151'}},`Monthly Summary – ${monLbl(y,m)}`),
+          e('div',{style:{overflowX:'auto'}},
+            e('table',null,
+              e('thead',null,e('tr',null,
+                ['Employee','Team','P','L','H','A','PH','J','WO'].map(h=>e('th',{key:h},h))
+              )),
+              e('tbody',null,
+                filtEmps.map(x=>{
+                  let p=0,l=0,h=0,a=0,ph=0,j=0,wo=0;
+                  for(let d=1;d<=days;d++){
+                    const s=(att[x.id]||{})[dk(y,m,d)]||(isSun(y,m,d)?'WO':null);
+                    if(!s)continue;
+                    if(s==='P')p++;else if(s==='L'){p++;l++;}
+                    else if(s==='H')h++;else if(s==='LH'){h++;l++;}
+                    else if(s==='A')a++;else if(s==='PH'){ph++;p++;}
+                    else if(s==='J'){j++;p++;}else if(s==='WO')wo++;
+                  }
+                  return e('tr',{key:x.id},
+                    e('td',null,e('div',{style:{display:'flex',alignItems:'center',gap:8}},
+                      e('div',{className:'emp-av',style:{width:26,height:26,fontSize:10}},initials(x.name)),
+                      e('div',null,e('div',{style:{fontWeight:700,fontSize:12}},x.name),e('div',{style:{fontSize:11,color:'#9ca3af'}},x.id))
+                    )),
+                    e('td',null,e('span',{className:'team-chip'},x.team||'—')),
+                    e('td',null,e('span',{className:'badge bP'},p)),
+                    e('td',null,e('span',{className:'badge bL'},l)),
+                    e('td',null,e('span',{className:'badge bH'},h)),
+                    e('td',null,e('span',{className:'badge bA'},a)),
+                    e('td',null,e('span',{className:'badge bPH'},ph)),
+                    e('td',null,e('span',{className:'badge bJ'},j)),
+                    e('td',null,e('span',{className:'badge bWO'},wo))
+                  );
+                })
+              )
+            )
+          )
+        )
+      )
+    )
+  );
+}
+
+function PayslipView({emp,ps,y,m,onClose}){
+  const ml=monLbl(y,m);
+  return e('div',{className:'modal-wrap'},
+    e('div',{className:'modal modal-lg'},
+      e('div',{className:'mh'},
+        e('div',{className:'mt'},'Payslip Preview'),
+        e('div',{style:{display:'flex',gap:8}},
+          e('button',{className:'btn-or btn-sm',onClick:()=>window.print()},e('i',{className:'ti ti-printer'}),'Print / PDF'),
+          e('button',{className:'btn-rd btn-sm',onClick:onClose},e('i',{className:'ti ti-x'}),'Close')
+        )
+      ),
+      e('div',{style:{border:'1px solid #e5e7eb',borderRadius:10,padding:24,background:'#fafafa'}},
+        e('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:18,paddingBottom:14,borderBottom:'2px solid #E8600A'}},
+          e('div',null,
+            e('div',{style:{fontSize:26,fontWeight:900,color:'#E8600A',letterSpacing:'-1px'}},'CREDVENT'),
+            e('div',{style:{fontSize:11,color:'#6b7280',marginTop:2}},'HR & Payroll Division · payroll@credvent.in')
+          ),
+          e('div',{style:{textAlign:'right'}},
+            e('div',{style:{fontSize:16,fontWeight:800}},'PAYSLIP'),
+            e('div',{style:{fontSize:13,color:'#6b7280',marginTop:2}},ml),
+            e('div',{style:{fontSize:11,color:'#9ca3af',marginTop:3}},`Generated: ${new Date().toLocaleDateString('en-IN')}`)
+          )
+        ),
+        e('div',{className:'g2',style:{marginBottom:18,padding:'14px',background:'#f3f4f6',borderRadius:8}},
+          [['Employee Name',emp.name],['Employee ID',emp.id],['Designation',emp.designation],
+           ['Team / Department',emp.team||'—'],['Joining Date',emp.joining||'—'],['PF Opted',emp.pf?'Yes':'No'],
+          ].map(([k,v])=>e('div',{key:k},
+            e('div',{style:{fontSize:10,color:'#9ca3af',fontWeight:700,textTransform:'uppercase',letterSpacing:'.4px'}},k),
+            e('div',{style:{fontSize:13,fontWeight:700,marginTop:2}},v)
+          ))
+        ),
+        e('div',{className:'g2',style:{gap:16}},
+          e('div',null,
+            e('div',{style:{fontSize:11,fontWeight:800,padding:'6px 10px',background:'#dcfce7',color:'#15803d',borderRadius:5,marginBottom:10}},'EARNINGS'),
+            [['Gross Salary',`₹${ps.gross.toLocaleString()}`],
+             ['Per Day Rate',`₹${ps.ppd.toLocaleString()}`],
+             ['Days Worked',ps.worked],
+             ['Earned Amount',`₹${ps.earned.toLocaleString()}`],
+            ].map(([k,v])=>e('div',{key:k,className:'ps-row'},e('span',{style:{color:'#6b7280'}},k),e('span',{style:{fontWeight:700}},v))),
+            e('div',{style:{marginTop:8,padding:'9px 12px',background:'#f0fdf4',borderRadius:7,display:'flex',justifyContent:'space-between'}},
+              e('span',{style:{fontWeight:700,fontSize:13}},'Total Earned'),
+              e('span',{style:{fontWeight:800,fontSize:16,color:'#15803d'}},`₹${ps.earned.toLocaleString()}`)
+            )
+          ),
+          e('div',null,
+            e('div',{style:{fontSize:11,fontWeight:800,padding:'6px 10px',background:'#fee2e2',color:'#991b1b',borderRadius:5,marginBottom:10}},'DEDUCTIONS'),
+            [
+              [`Late Deduction (${ps.lt} late)`,`₹${ps.lded}`],
+              emp.pf&&['PF – Employee',`₹${ps.pfEmp}`],
+              emp.pf&&['PF – Employer',`₹${ps.pfEr}`],
+              emp.pf&&['Professional Tax',`₹${ps.pt}`],
+            ].filter(Boolean).map(([k,v])=>e('div',{key:k,className:'ps-row'},e('span',{style:{color:'#6b7280'}},k),e('span',{style:{fontWeight:700,color:'#dc2626'}},v))),
+            e('div',{style:{marginTop:8,padding:'9px 12px',background:'#fff7ed',borderRadius:7,display:'flex',justifyContent:'space-between'}},
+              e('span',{style:{fontWeight:700,fontSize:13}},'Total Deductions'),
+              e('span',{style:{fontWeight:800,fontSize:16,color:'#dc2626'}},`₹${ps.totDed.toLocaleString()}`)
+            )
+          )
+        ),
+        e('div',{style:{marginTop:18,padding:'14px 18px',background:'#111827',borderRadius:9,display:'flex',justifyContent:'space-between',alignItems:'center'}},
+          e('div',{style:{color:'white',fontSize:14,fontWeight:700}},'NET PAY FOR '+ml.toUpperCase()),
+          e('div',{style:{color:'#4ade80',fontSize:26,fontWeight:900}},`₹${ps.net.toLocaleString()}`)
+        ),
+        e('div',{style:{marginTop:10,fontSize:10,color:'#9ca3af',textAlign:'center'}},'Computer-generated payslip. No signature required.')
+      )
+    )
+  );
+}
+
+function AdminPayslip({emps,att,showToast}){
+  const t=today();
+  const [selEmp,setSelEmp]=useState(emps[0]||null);
+  const [y,setY]=useState(t.m===0?t.y-1:t.y);
+  const [m,setM]=useState(t.m===0?11:t.m-1);
+  const [showPs,setShowPs]=useState(false);
+  const [search,setSearch]=useState('');
+
+  const filtEmps=emps.filter(x=>x.name.toLowerCase().includes(search.toLowerCase())||x.id.toLowerCase().includes(search.toLowerCase()));
+  const ps=selEmp?calcPS(selEmp,att[selEmp.id]||{},y,m):null;
+
+  return e('div',null,
+    showPs&&selEmp&&ps&&e(PayslipView,{emp:selEmp,ps,y,m,onClose:()=>setShowPs(false)}),
+    !showPs&&e('div',{className:'g2',style:{gap:20}},
+      e('div',{className:'card',style:{padding:18}},
+        e('div',{style:{marginBottom:12}},
+          e('label',null,'Search Employee'),
+          e('input',{value:search,onChange:x=>setSearch(x.target.value),placeholder:'Name or ID...'})
+        ),
+        e('div',{style:{overflowY:'auto',maxHeight:480,border:'1px solid var(--bd)',borderRadius:7}},
+          filtEmps.map(x=>e('div',{key:x.id,
+            style:{display:'flex',alignItems:'center',gap:10,padding:'10px 14px',cursor:'pointer',
+              borderBottom:'1px solid #f5f5f5',background:selEmp?.id===x.id?'#FFF3EC':'white'},
+            onClick:()=>setSelEmp(x)},
+            e('div',{className:'emp-av',style:{width:34,height:34,fontSize:12}},initials(x.name)),
+            e('div',{style:{flex:1}},
+              e('div',{style:{fontWeight:700,fontSize:13}},x.name),
+              e('div',{style:{fontSize:11,color:'#6b7280'}},`${x.id} · ${x.designation}`)
+            ),
+            e('span',{className:'team-chip'},x.team||'—')
+          ))
+        )
+      ),
+      selEmp&&ps&&e('div',null,
+        e('div',{style:{display:'flex',gap:10,alignItems:'center',marginBottom:16,flexWrap:'wrap'}},
+          e(MonthNav,{y,m,setY,setM}),
+          e('button',{className:'btn-or',onClick:()=>setShowPs(true)},e('i',{className:'ti ti-download'}),'View & Download Payslip')
+        ),
+        e('div',{className:'g3',style:{marginBottom:14}},
+          [{lbl:'Gross Salary',val:`₹${ps.gross.toLocaleString()}`,cl:'#E8600A'},
+           {lbl:'Net Pay',val:`₹${ps.net.toLocaleString()}`,cl:'#15803d'},
+           {lbl:'Deductions',val:`₹${ps.totDed.toLocaleString()}`,cl:'#dc2626'},
+          ].map(s=>e('div',{key:s.lbl,className:'sc',style:{borderLeft:`4px solid ${s.cl}`}},
+            e('div',{className:'sn',style:{color:s.cl,fontSize:20}},s.val),
+            e('div',{className:'sl'},s.lbl)
+          ))
+        ),
+        e('div',{className:'g2',style:{gap:12,marginBottom:14}},
+          e('div',{className:'card',style:{padding:16}},
+            e('div',{style:{fontWeight:700,fontSize:13,marginBottom:10}},'Earnings'),
+            [['Gross',`₹${ps.gross.toLocaleString()}`],['Per Day',`₹${ps.ppd.toLocaleString()}`],
+             ['Days Worked',ps.worked],['Earned',`₹${ps.earned.toLocaleString()}`]].map(([k,v])=>
+              e('div',{key:k,className:'ps-row'},e('span',{style:{color:'#6b7280',fontSize:12}},k),e('span',{style:{fontWeight:700}},v))
+            )
+          ),
+          e('div',{className:'card',style:{padding:16}},
+            e('div',{style:{fontWeight:700,fontSize:13,marginBottom:10}},'Deductions'),
+            [
+              [`Late (${ps.lt}x)`,`₹${ps.lded}`],
+              selEmp.pf&&['PF Employee',`₹${ps.pfEmp}`],
+              selEmp.pf&&['PF Employer',`₹${ps.pfEr}`],
+              selEmp.pf&&['Prof. Tax',`₹${ps.pt}`],
+            ].filter(Boolean).map(([k,v])=>
+              e('div',{key:k,className:'ps-row'},e('span',{style:{color:'#6b7280',fontSize:12}},k),e('span',{style:{fontWeight:700,color:'#dc2626'}},v))
+            )
+          )
+        ),
+        e('div',{className:'card',style:{padding:14}},
+          e('div',{style:{fontWeight:700,fontSize:13,marginBottom:10}},'Attendance Breakdown'),
+          e('div',{className:'g5'},
+            [{l:'Present',v:ps.pr},{l:'Lates',v:ps.lt},{l:'Half Days',v:ps.hf},{l:'Absent',v:ps.ab},{l:'PH/Jelly',v:ps.ph+ps.jl}].map(s=>
+              e('div',{key:s.l,style:{textAlign:'center',padding:'10px',background:'#f9fafb',borderRadius:7}},
+                e('div',{style:{fontSize:20,fontWeight:800,color:'#111827'}},s.v),
+                e('div',{style:{fontSize:11,color:'#6b7280'}},s.l)
+              )
+            )
+          )
+        )
+      )
+    )
+  );
+}
+
+function AdminEmps({emps,setEmps,showToast}){
+  const [showForm,setShowForm]=useState(false);
+  const [editEmp,setEditEmp]=useState(null);
+  const [search,setSearch]=useState('');
+  const [tmFilter,setTmFilter]=useState('ALL');
+  const blank={name:'',team:'',mgr:'',designation:'',gross:'',pf:false,joining:'',email:'',password:''};
+  const [form,setForm]=useState(blank);
+  const fld=(k,v)=>setForm(p=>({...p,[k]:v}));
+
+  const teams=['ALL',...[...new Set(emps.map(x=>x.team).filter(Boolean))]];
+  const filtered=emps.filter(x=>{
+    const ms=x.name.toLowerCase().includes(search.toLowerCase())||x.id.toLowerCase().includes(search.toLowerCase());
+    const mt=tmFilter==='ALL'||x.team===tmFilter;
+    return ms&&mt;
+  });
+
+  const save=()=>{
+    if(!form.name.trim()||!form.designation.trim()||!form.gross||!form.password.trim()){
+      showToast('Please fill Name, Designation, Gross Salary, and Password');return;
+    }
+    if(editEmp){
+      setEmps(p=>p.map(x=>x.id===editEmp.id?{...x,...form,gross:Number(form.gross)}:x));
+      showToast(`Updated ${form.name}`);
+    }else{
+      const nid=genId('EMP',emps);
+      setEmps(p=>[...p,{...form,id:nid,gross:Number(form.gross)}]);
+      showToast(`Added ${form.name} as ${nid}`);
+    }
+    setShowForm(false);setEditEmp(null);setForm(blank);
+  };
+
+  if(showForm) return e('div',null,
+    e('div',{style:{display:'flex',alignItems:'center',gap:10,marginBottom:20}},
+      e('button',{className:'btn-wh btn-sm',onClick:()=>{setShowForm(false);setEditEmp(null);setForm(blank);}},e('i',{className:'ti ti-arrow-left'}),'Back'),
+      e('div',{className:'section-ttl'},editEmp?`Edit: ${editEmp.name}`:'Add New Employee')
+    ),
+    e('div',{className:'card',style:{padding:24}},
+      e('div',{className:'g2',style:{gap:14}},
+        e('div',null,e('label',null,'Full Name *'),e('input',{value:form.name,onChange:x=>fld('name',x.target.value),placeholder:'e.g. Arjun Verma'})),
+        e('div',null,e('label',null,'Designation *'),e('input',{value:form.designation,onChange:x=>fld('designation',x.target.value),placeholder:'e.g. Software Engineer'})),
+        e('div',null,e('label',null,"Team Name (type manually)"),e('input',{value:form.team,onChange:x=>fld('team',x.target.value),placeholder:'e.g. Engineering, Sales, HR...'})),
+        e('div',null,e('label',null,"Manager's Name"),e('input',{value:form.mgr,onChange:x=>fld('mgr',x.target.value),placeholder:"Manager's full name"})),
+        e('div',null,e('label',null,'Gross Salary (₹) *'),e('input',{type:'number',value:form.gross,onChange:x=>fld('gross',x.target.value),placeholder:'e.g. 45000'})),
+        e('div',null,e('label',null,'Joining Date'),e('input',{type:'date',value:form.joining,onChange:x=>fld('joining',x.target.value)})),
+        e('div',null,e('label',null,'Email Address'),e('input',{type:'email',value:form.email,onChange:x=>fld('email',x.target.value),placeholder:'employee@credvent.in'})),
+        e('div',null,e('label',null,'Login Password *'),e('input',{value:form.password,onChange:x=>fld('password',x.target.value),placeholder:'Set a secure password'})),
+      ),
+      e('div',{style:{marginTop:16,padding:'14px 16px',background:'#f9fafb',borderRadius:8,display:'flex',alignItems:'center',gap:12}},
+        e('input',{type:'checkbox',id:'pfcheck',checked:form.pf,onChange:x=>fld('pf',x.target.checked),style:{width:'auto',accentColor:'#E8600A'}}),
+        e('div',null,
+          e('label',{htmlFor:'pfcheck',style:{marginBottom:0,fontSize:13,color:'#111827',textTransform:'none',letterSpacing:0,fontWeight:700,cursor:'pointer'}},'Opt-in for Employee Provident Fund (PF)'),
+          e('div',{style:{fontSize:11,color:'#6b7280',marginTop:2}},'PF opted: ₹900 employee + ₹900 employer deducted + ₹200 Professional Tax')
+        )
+      ),
+      e('div',{style:{marginTop:18,display:'flex',gap:8,justifyContent:'flex-end'}},
+        e('button',{className:'btn-wh',onClick:()=>{setShowForm(false);setEditEmp(null);setForm(blank);}},'Cancel'),
+        e('button',{className:'btn-or',onClick:save},editEmp?e('span',null,e('i',{className:'ti ti-check'}),' Save Changes'):e('span',null,e('i',{className:'ti ti-user-plus'}),' Add Employee'))
+      )
+    )
+  );
+
+  return e('div',null,
+    e('div',{style:{display:'flex',gap:10,alignItems:'center',flexWrap:'wrap',marginBottom:16}},
+      e('input',{style:{width:220},placeholder:'Search name or ID...',value:search,onChange:x=>setSearch(x.target.value)}),
+      e('div',{style:{display:'flex',gap:5,flexWrap:'wrap'}},
+        teams.map(tn=>e('button',{key:tn,
+          style:{padding:'5px 12px',borderRadius:20,border:`1.5px solid ${tmFilter===tn?'#E8600A':'#e5e7eb'}`,
+            background:tmFilter===tn?'#FFF3EC':'white',color:tmFilter===tn?'#E8600A':'#374151',fontWeight:600,fontSize:12,cursor:'pointer'},
+          onClick:()=>setTmFilter(tn)},tn)
+        )
+      ),
+      e('button',{className:'btn-or',style:{marginLeft:'auto'},onClick:()=>{setEditEmp(null);setForm(blank);setShowForm(true);}},
+        e('i',{className:'ti ti-user-plus'}),'Add Employee'
+      )
+    ),
+    e('div',{className:'card'},
+      e('div',{style:{overflowX:'auto'}},
+        e('table',null,
+          e('thead',null,e('tr',null,
+            ['Employee','Team','Manager','Designation','Gross Salary','PF','Joining','Login ID','Password','Actions'].map(h=>e('th',{key:h},h))
+          )),
+          e('tbody',null,
+            filtered.length===0?e('tr',null,e('td',{colSpan:10,style:{textAlign:'center',padding:'28px',color:'#9ca3af'}},'No employees found')):
+            filtered.map(x=>e('tr',{key:x.id},
+              e('td',null,e('div',{style:{display:'flex',alignItems:'center',gap:8}},
+                e('div',{className:'emp-av',style:{width:30,height:30,fontSize:11}},initials(x.name)),
+                e('div',null,e('div',{style:{fontWeight:700,fontSize:13}},x.name),e('div',{style:{fontSize:11,color:'#9ca3af'}},x.email||'—'))
+              )),
+              e('td',null,e('span',{className:'team-chip'},x.team||'—')),
+              e('td',{style:{fontSize:12}},x.mgr||'—'),
+              e('td',{style:{fontSize:12}},x.designation),
+              e('td',{style:{fontWeight:700}},`₹${Number(x.gross).toLocaleString()}`),
+              e('td',null,x.pf?e('span',{className:'badge bP'},'Yes'):e('span',{className:'badge bWO'},'No')),
+              e('td',{style:{fontSize:12}},x.joining||'—'),
+              e('td',null,e('code',{style:{background:'#f3f4f6',padding:'2px 6px',borderRadius:4,fontSize:11}},x.id)),
+              e('td',null,e('code',{style:{background:'#f3f4f6',padding:'2px 6px',borderRadius:4,fontSize:11}},x.password)),
+              e('td',null,e('button',{className:'btn-wh btn-sm',onClick:()=>{
+                setEditEmp(x);setForm({...x,gross:String(x.gross)});setShowForm(true);
+              }},e('i',{className:'ti ti-edit'}),'Edit'))
+            ))
+          )
+        )
+      )
+    )
+  );
+}
+
+function AdminTeams({emps,setEmps,showToast}){
+  const [showForm,setShowForm]=useState(false);
+  const [tnm,setTnm]=useState('');
+  const [mgr,setMgr]=useState('');
+
+  const teams=[...new Set(emps.map(x=>x.team).filter(Boolean))].map(tn=>{
+    const members=emps.filter(x=>x.team===tn);
+    return{name:tn,manager:members[0]?.mgr||'—',count:members.length,members};
+  });
+
+  const createTeam=()=>{
+    if(!tnm.trim()||!mgr.trim()){showToast('Team name and manager name are required');return;}
+    if(teams.find(t=>t.name.toLowerCase()===tnm.trim().toLowerCase())){showToast('Team already exists');return;}
+    showToast(`Team "${tnm}" noted. Add employees and assign this team name to them in the Employees section.`);
+    setShowForm(false);setTnm('');setMgr('');
+  };
+
+  return e('div',null,
+    e('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16}},
+      e('div',{style:{fontSize:13,color:'#6b7280'}},'Teams are created by adding employees with a team name. Use this form to plan a new team.'),
+      e('button',{className:'btn-or',onClick:()=>setShowForm(true)},e('i',{className:'ti ti-plus'}),'New Team')
+    ),
+    showForm&&e('div',{className:'card',style:{padding:20,marginBottom:16,borderLeft:'3px solid #E8600A'}},
+      e('div',{className:'section-ttl',style:{marginBottom:14}},'Create New Team'),
+      e('div',{className:'g2',style:{gap:12,marginBottom:14}},
+        e('div',null,e('label',null,"Team Name"),e('input',{value:tnm,onChange:x=>setTnm(x.target.value),placeholder:'e.g. Finance, Marketing, DevOps...'})),
+        e('div',null,e('label',null,"Manager's Name"),e('input',{value:mgr,onChange:x=>setMgr(x.target.value),placeholder:"Manager's full name"}))
+      ),
+      e('div',{style:{fontSize:12,color:'#6b7280',marginBottom:12}},
+        'After noting the team, go to Employees → Add Employee and type this exact team name in the "Team Name" field.'
+      ),
+      e('div',{style:{display:'flex',gap:8}},
+        e('button',{className:'btn-or',onClick:createTeam},e('i',{className:'ti ti-check'}),'Save Team'),
+        e('button',{className:'btn-wh',onClick:()=>{setShowForm(false);setTnm('');setMgr('');}  },'Cancel')
+      )
+    ),
+    teams.length===0?
+      e('div',{className:'card',style:{padding:48,textAlign:'center',color:'#9ca3af'}},
+        e('i',{className:'ti ti-sitemap',style:{fontSize:32,display:'block',marginBottom:8}}),
+        e('div',{style:{fontWeight:700}},'No teams yet'),
+        e('div',{style:{fontSize:12,marginTop:4}},'Add employees with team names to see teams here')
+      ):
+      e('div',{className:'g3'},
+        teams.map(team=>e('div',{key:team.name,className:'card',style:{padding:20}},
+          e('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:14}},
+            e('div',null,
+              e('div',{style:{fontWeight:800,fontSize:16}},team.name),
+              e('div',{style:{fontSize:12,color:'#6b7280',marginTop:3}},`Manager: ${team.manager}`)
+            ),
+            e('span',{className:'badge bP'},`${team.count} members`)
+          ),
+          e('div',{style:{borderTop:'1px solid #f5f5f5',paddingTop:12}},
+            team.members.map(m=>e('div',{key:m.id,style:{display:'flex',alignItems:'center',gap:8,padding:'6px 0',borderBottom:'1px solid #f9fafb'}},
+              e('div',{className:'emp-av',style:{width:28,height:28,fontSize:11}},initials(m.name)),
+              e('div',null,
+                e('div',{style:{fontWeight:600,fontSize:12}},m.name),
+                e('div',{style:{fontSize:11,color:'#9ca3af'}},m.designation)
+              )
+            ))
+          )
+        ))
+      )
+  );
+}
+
+function EmpShell({emp,att,onLogout,showToast,toast}){
+  const [pg,setPg]=useState('attendance');
+  const t=today();
+  const [y,setY]=useState(t.y);
+  const [m,setM]=useState(t.m);
+  const [showPs,setShowPs]=useState(false);
+  const ps=calcPS(emp,att,y,m);
+  const nav=[{id:'attendance',label:'My Attendance',icon:'ti-calendar-event'},{id:'payslip',label:'My Payslip',icon:'ti-receipt'}];
+
+  return e('div',{className:'layout'},
+    e('div',{className:'sidebar'},
+      e('div',{className:'logo-wrap'},
+        e('div',{className:'logo-txt'},'CREDVENT'),
+        e('div',{className:'logo-sub'},'Employee Portal')
+      ),
+      e('div',{style:{margin:'0 12px 10px',padding:'14px',background:'#FFF3EC',borderRadius:9}},
+        e('div',{className:'emp-av',style:{width:38,height:38,fontSize:14,marginBottom:8}},initials(emp.name)),
+        e('div',{style:{fontWeight:800,fontSize:14}},emp.name),
+        e('div',{style:{fontSize:11,color:'#6b7280',marginTop:2}},emp.designation),
+        e('span',{className:'team-chip',style:{marginTop:6,display:'inline-block'}},emp.team||'—'),
+        e('div',{style:{fontSize:11,color:'#E8600A',fontWeight:700,marginTop:4}},emp.id)
+      ),
+      e('hr',{style:{border:'none',borderTop:'1px solid #f3f4f6',margin:'0 12px 8px'}}),
+      nav.map(n=>e(NavItem,{key:n.id,icon:n.icon,label:n.label,active:pg===n.id,onClick:()=>setPg(n.id)})),
+      e('div',{className:'nav-bot'},
+        e('div',{className:'nav-it',onClick:onLogout,style:{color:'#dc2626'}},e('i',{className:'ti ti-logout'}),'Sign Out')
+      )
+    ),
+    e('div',{className:'main'},
+      e('div',{className:'topbar'},
+        e('div',{style:{fontWeight:800,fontSize:15}},pg==='attendance'?'My Attendance':'My Payslip'),
+        e(MonthNav,{y,m,setY,setM})
+      ),
+      e('div',{className:'content'},
+        showPs&&e(PayslipView,{emp,ps,y,m,onClose:()=>setShowPs(false)}),
+        !showPs&&pg==='attendance'&&e('div',null,
+          e('div',{className:'g5',style:{marginBottom:20}},
+            [{l:'Present',v:ps.pr,cl:'#15803d'},{l:'Late Logins',v:ps.lt,cl:'#b45309'},
+             {l:'Half Days',v:ps.hf,cl:'#1d4ed8'},{l:'Absent',v:ps.ab,cl:'#dc2626'},{l:'PH / Jelly',v:ps.ph+ps.jl,cl:'#be185d'}
+            ].map(s=>e('div',{key:s.l,className:'sc',style:{borderLeft:`4px solid ${s.cl}`,textAlign:'center'}},
+              e('div',{className:'sn',style:{color:s.cl}},s.v),
+              e('div',{className:'sl'},s.l)
+            ))
+          ),
+          e('div',{className:'card',style:{padding:22}},
+            e('div',{style:{display:'grid',gridTemplateColumns:'repeat(7,1fr)',gap:2,marginBottom:8}},
+              ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>e('div',{key:d,className:'cal-hd'},d))
+            ),
+            e('div',{className:'cal-wrap'},
+              [...Array(fd(y,m)).fill(null),...Array.from({length:dim(y,m)},(_,i)=>i+1)].map((d,i)=>{
+                if(!d)return e('div',{key:`b${i}`});
+                const st=att[dk(y,m,d)]||(isSun(y,m,d)?'WO':null);
+                const isT=y===today().y&&m===today().m&&d===today().d;
+                return e('div',{key:d,className:`day${st?` ${ST_CLS[st]}`:''}${!st&&isSun(y,m,d)?' sun':''}${isT?' today':''}`},
+                  e('div',{style:{fontSize:14,fontWeight:700}},d),
+                  st&&e('div',{className:'dl'},st)
+                );
+              })
+            ),
+            e('div',{style:{display:'flex',gap:8,flexWrap:'wrap',marginTop:14}},
+              ST_OPTS.map(s=>e('div',{key:s,style:{display:'flex',alignItems:'center',gap:4,fontSize:11}},
+                e('span',{className:`badge ${BDG[s]}`},s),e('span',{style:{color:'#6b7280'}},ST_LBL[s])
+              ))
+            )
+          )
+        ),
+        !showPs&&pg==='payslip'&&e('div',null,
+          e('div',{className:'g4',style:{marginBottom:18}},
+            [{l:'Gross Salary',v:`₹${emp.gross.toLocaleString()}`,cl:'#E8600A'},
+             {l:'Net Pay',v:`₹${ps.net.toLocaleString()}`,cl:'#15803d'},
+             {l:'Deductions',v:`₹${ps.totDed.toLocaleString()}`,cl:'#dc2626'},
+             {l:'Days Worked',v:ps.worked,cl:'#1d4ed8'},
+            ].map(s=>e('div',{key:s.l,className:'sc',style:{borderLeft:`4px solid ${s.cl}`}},
+              e('div',{className:'sn',style:{color:s.cl,fontSize:20}},s.v),
+              e('div',{className:'sl'},s.l)
+            ))
+          ),
+          e('button',{className:'btn-or',style:{marginBottom:16},onClick:()=>setShowPs(true)},e('i',{className:'ti ti-download'}),'View & Download Payslip'),
+          e('div',{className:'g2',style:{gap:14}},
+            e('div',{className:'card',style:{padding:18}},
+              e('div',{style:{fontWeight:700,fontSize:14,marginBottom:10}},'Earnings'),
+              [['Gross Salary',`₹${emp.gross.toLocaleString()}`],['Per Day Rate',`₹${ps.ppd.toLocaleString()}`],
+               ['Days Worked',ps.worked],['Earned',`₹${ps.earned.toLocaleString()}`]].map(([k,v])=>
+                e('div',{key:k,className:'ps-row'},e('span',{style:{color:'#6b7280'}},k),e('span',{style:{fontWeight:700}},v))
+              )
+            ),
+            e('div',{className:'card',style:{padding:18}},
+              e('div',{style:{fontWeight:700,fontSize:14,marginBottom:10}},'Deductions'),
+              [
+                [`Late (${ps.lt})`,`₹${ps.lded}`],
+                emp.pf&&['PF Employee',`₹${ps.pfEmp}`],
+                emp.pf&&['PF Employer',`₹${ps.pfEr}`],
+                emp.pf&&['Prof. Tax',`₹${ps.pt}`],
+              ].filter(Boolean).map(([k,v])=>
+                e('div',{key:k,className:'ps-row'},e('span',{style:{color:'#6b7280'}},k),e('span',{style:{fontWeight:700,color:'#dc2626'}},v))
+              ),
+              e('div',{style:{marginTop:10,padding:'10px 14px',background:'#f0fdf4',borderRadius:8,display:'flex',justifyContent:'space-between'}},
+                e('span',{style:{fontWeight:800,fontSize:14}},'Net Pay'),
+                e('span',{style:{fontWeight:900,fontSize:20,color:'#15803d'}},`₹${ps.net.toLocaleString()}`)
+              )
+            )
+          )
+        ),
+        toast&&e('div',{className:'toast-box'},e('i',{className:'ti ti-check',style:{marginRight:6}}),toast)
+      )
+    )
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('app')).render(e(App));
+</script>
